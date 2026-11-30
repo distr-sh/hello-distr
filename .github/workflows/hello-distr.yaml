@@ -305,7 +305,7 @@ jobs:
 
       - name: Create Distr Version
         id: distr-create-version
-        uses: distr-sh/distr-create-version-action@13a9244a46f3d9019f1e2a6c0063f88908fafff3 # v1.6.2
+        uses: distr-sh/distr-create-version-action@21fcb067ea9dd9c79749f83588f86f934cee4475 # v1.9.0
         with:
           api-token: ${{ secrets[matrix.DISTR_TOKEN_SECRET] }}
           api-base: "https://demo.distr.sh/api/v1"
@@ -353,7 +353,7 @@ jobs:
 
       - name: Create Distr Version
         id: distr-create-version
-        uses: distr-sh/distr-create-version-action@13a9244a46f3d9019f1e2a6c0063f88908fafff3 # v1.6.2
+        uses: distr-sh/distr-create-version-action@21fcb067ea9dd9c79749f83588f86f934cee4475 # v1.9.0
         with:
           api-token: ${{ secrets.DISTR_TOKEN }}
           api-base: "https://demo.distr.sh/api/v1"
