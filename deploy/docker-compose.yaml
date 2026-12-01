@@ -25,7 +25,6 @@ services:
       POSTGRES_DB: ${HELLO_DISTR_DB_NAME:?error}
     healthcheck:
       test: pg_isready -h localhost -U ${HELLO_DISTR_DB_USER:?error} -d ${HELLO_DISTR_DB_NAME:?error}
-      interval: 5s
     volumes:
       - "postgres:/var/lib/postgresql/"
     networks:
