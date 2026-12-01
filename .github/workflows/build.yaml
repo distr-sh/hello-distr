@@ -1,18 +1,19 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 
-name: Hello Distr
+name: Build
 
 on:
   pull_request:
   push:
     branches:
       - main
-    tags:
-      - "*"
+  # Called by the release workflow for tags, which publishes all artifacts.
+  workflow_call:
 
+# github.workflow is the caller's name in a called workflow, so it cannot tell the builds of a release apart.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -20,6 +21,8 @@ permissions:
 jobs:
   lint-test:
     name: Lint and test
+    # The release pull request only bumps versions of what main has already checked.
+    if: ${{ github.head_ref != 'release-please--branches--main' }}
     timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
@@ -36,6 +39,7 @@ jobs:
 
   build:
     name: Build ${{ matrix.service }}
+    if: ${{ github.head_ref != 'release-please--branches--main' }}
     timeout-minutes: 20
     runs-on: ubuntu-latest
     permissions:
@@ -97,6 +101,7 @@ jobs:
 
   smoke-test:
     name: Smoke test (Docker Compose)
+    if: ${{ github.head_ref != 'release-please--branches--main' }}
     timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
@@ -107,6 +112,7 @@ jobs:
 
   helm-smoke-test:
     name: Smoke test (Helm)
+    if: ${{ github.head_ref != 'release-please--branches--main' }}
     timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
@@ -237,7 +243,7 @@ jobs:
   compatibility-matrix-report:
     name: Compatibility Matrix Test Report
     needs: validate-chart
-    if: always()
+    if: ${{ !cancelled() && needs.validate-chart.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -310,108 +316,3 @@ jobs:
           path: |
             vulnerability-scan.md
             vulnerability-scan.json
-
-  distr-docker:
-    name: Update Docker deployments
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [build, lint-test, smoke-test, vulnerability-scan]
-    strategy:
-      matrix:
-        include:
-          - DISTR_TOKEN_SECRET: DISTR_TOKEN
-            DISTR_APPLICATION_ID_VAR: DISTR_APPLICATION_ID
-          - DISTR_TOKEN_SECRET: DISTR_TOKEN_PMIG
-            DISTR_APPLICATION_ID_VAR: DISTR_APPLICATION_ID_PMIG
-    timeout-minutes: 5
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        id: checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download vulnerability scan report
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: vulnerability-scan-report
-          path: ${{ github.workspace }}/artifacts
-
-      - name: Create Distr Version
-        id: distr-create-version
-        uses: distr-sh/distr-create-version-action@21fcb067ea9dd9c79749f83588f86f934cee4475 # v1.9.0
-        with:
-          api-token: ${{ secrets[matrix.DISTR_TOKEN_SECRET] }}
-          api-base: "https://demo.distr.sh/api/v1"
-          application-id: ${{ vars[matrix.DISTR_APPLICATION_ID_VAR] }}
-          version-name: ${{ github.ref_name }}
-          compose-file: ${{ github.workspace }}/deploy/docker-compose.yaml
-          template-file: ${{ github.workspace }}/deploy/env.template
-          link-template: "{{ .Env.HELLO_DISTR_PROTOCOL }}://{{ .Env.HELLO_DISTR_HOST }}"
-          update-deployments: true
-          reuse-deployment-config: true
-          resources: |
-            [
-              {
-                "name": "vulnerability-scan.md",
-                "path": "${{ github.workspace }}/artifacts/vulnerability-scan.md",
-                "visibleToCustomers": true
-              }
-            ]
-
-      - name: Print Application Version ID
-        id: output
-        env:
-          VERSION_ID: ${{ steps.distr-create-version.outputs.created-version-id }}
-        run: echo "$VERSION_ID"
-
-  distr-kubernetes:
-    name: Update Kubernetes deployments
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [build-chart, lint-test, helm-smoke-test, compatibility-matrix-report, vulnerability-scan]
-    timeout-minutes: 5
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download compatibility matrix report
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: compatibility-matrix-report
-          path: ${{ github.workspace }}/artifacts
-
-      - name: Download vulnerability scan report
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: vulnerability-scan-report
-          path: ${{ github.workspace }}/artifacts
-
-      - name: Create Distr Version
-        id: distr-create-version
-        uses: distr-sh/distr-create-version-action@21fcb067ea9dd9c79749f83588f86f934cee4475 # v1.9.0
-        with:
-          api-token: ${{ secrets.DISTR_TOKEN }}
-          api-base: "https://demo.distr.sh/api/v1"
-          application-id: ${{ vars.HELLO_DISTR_HELM_APPLICATION_ID }}
-          version-name: ${{ github.ref_name }}
-          chart-type: oci
-          chart-url: oci://ghcr.io/distr-sh/charts/hello-distr
-          chart-version: ${{ github.ref_name }}
-          base-values-file: ${{ github.workspace }}/deploy/charts/hello-distr/values.yaml
-          resources: |
-            [
-              {
-                "name": "compatibility-matrix.md",
-                "path": "${{ github.workspace }}/artifacts/compatibility-matrix.md",
-                "visibleToCustomers": true
-              },
-              {
-                "name": "vulnerability-scan.md",
-                "path": "${{ github.workspace }}/artifacts/vulnerability-scan.md",
-                "visibleToCustomers": true
-              }
-            ]
-
-      - name: Print Application Version ID
-        env:
-          VERSION_ID: ${{ steps.distr-create-version.outputs.created-version-id }}
-        run: echo "$VERSION_ID"
