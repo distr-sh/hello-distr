@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 
 import { getApiUrl } from "@/config/api";
 
@@ -13,6 +13,32 @@ interface HealthStatus {
   error?: string;
 }
 
+async function fetchHealth(): Promise<HealthStatus> {
+  try {
+    const response = await fetch(`${getApiUrl()}/health`, {
+      cache: "no-store",
+    });
+
+    // If we got any response from the backend, it's reachable (healthy)
+    const data = await response.json();
+
+    return {
+      frontend: "healthy",
+      backend: "healthy",
+      database: data.database === "connected" ? "healthy" : "unhealthy",
+      error: data.error,
+    };
+  } catch (error) {
+    // Only mark backend as unhealthy if it's completely unreachable
+    return {
+      frontend: "healthy",
+      backend: "unhealthy",
+      database: "unhealthy",
+      error: error instanceof Error ? error.message : "Connection failed",
+    };
+  }
+}
+
 export function StatusSection() {
   const [status, setStatus] = useState<HealthStatus>({
     frontend: "healthy",
@@ -20,41 +46,21 @@ export function StatusSection() {
     database: "checking",
   });
 
-  const checkHealth = useCallback(async () => {
-    try {
-      const response = await fetch(`${getApiUrl()}/health`, {
-        cache: "no-store",
-      });
-
-      // If we got any response from the backend, it's reachable (healthy)
-      const data = await response.json();
-
-      setStatus({
-        frontend: "healthy",
-        backend: "healthy",
-        database: data.database === "connected" ? "healthy" : "unhealthy",
-        error: data.error,
-      });
-    } catch (error) {
-      // Only mark backend as unhealthy if it's completely unreachable
-      setStatus({
-        frontend: "healthy",
-        backend: "unhealthy",
-        database: "unhealthy",
-        error: error instanceof Error ? error.message : "Connection failed",
-      });
-    }
-  }, []);
-
   useEffect(() => {
-    void checkHealth();
+    let cancelled = false;
+    const update = () =>
+      fetchHealth().then((next) => {
+        if (!cancelled) setStatus(next);
+      });
 
-    const interval = setInterval(() => {
-      void checkHealth();
-    }, 5000);
+    void update();
+    const interval = setInterval(update, 5000);
 
-    return () => clearInterval(interval);
-  }, [checkHealth]);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
 
   const getStatusColor = (status: ServiceStatus) => {
     switch (status) {

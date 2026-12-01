@@ -15,6 +15,9 @@ We make use of:
 * [Helm](https://helm.sh/)
 * [Release Please](https://github.com/googleapis/release-please-action)
 * [`distr-create-version-action`](https://github.com/distr-sh/distr-create-version-action)
+* [mise](https://mise.jdx.dev/) to pin all tool versions and run all tasks (`mise tasks` lists them)
+* [uv](https://docs.astral.sh/uv/) for the backend and [pnpm](https://pnpm.io/) for the frontend, both with lockfiles
+* [Renovate](https://docs.renovatebot.com/) to keep all dependencies up to date
 
 ## Repository Structure
 
@@ -24,7 +27,8 @@ there are the following deployment specific files/directories:
 * `.github/workflows/hello-distr.yaml`: The main CI/CD workflow — builds all services, builds and validates the Helm chart, and pushes versions to Distr.
 * `.github/workflows/release-please.yaml`: The Release Please workflow for automated releases.
 * `deploy/`: Contains the [production Docker Compose file](deploy/docker-compose.yaml), an [environment template](deploy/env.template), 
-  a [Helm chart](deploy/charts/hello-distr/) and [CI scripts](deploy/scripts/) for Helm chart validation.
+  a [Helm chart](deploy/charts/hello-distr/), a [Zarf package](deploy/zarf/zarf.yaml) and [CI scripts](deploy/scripts/)
+  for Helm chart validation, vulnerability scanning and smoke tests.
   These will be uploaded to Distr using the [`distr-create-version-action`](https://github.com/distr-sh/distr-create-version-action), 
   as defined in the [hello-distr workflow](.github/workflows/hello-distr.yaml).
 * `release-please-config.json`: Contains the config for the Release Please action.
@@ -42,7 +46,16 @@ All four services (`backend`, `frontend`, `proxy`, `jobs`) are built using a sin
 When opening a PR, the `build` matrix job runs, building each service with Docker. The corresponding
 `Dockerfile`s can be found inside each component's directory.
 
-Additionally, the Helm chart is built, linted and validated against multiple Kubernetes versions.
+Additionally:
+* `lint-test` runs all linters (backend, frontend, Helm chart, workflows, shell scripts) and the backend unit tests.
+* `smoke-test` builds all images and starts them with the [production Docker Compose file](deploy/docker-compose.yaml).
+  It checks the API, a message round trip through the database, the frontend, and that data survives a restart.
+* `helm-smoke-test` installs the Helm chart with freshly built images into a [kind](https://kind.sigs.k8s.io/) cluster
+  and runs the same checks, including a `helm upgrade` and a PostgreSQL restart.
+* The Helm chart is built, linted and validated against multiple Kubernetes versions.
+
+New versions are only released to Distr if all of these checks pass. Both smoke tests can be run locally with
+`mise run test:smoke` and `mise run test:helm`.
 
 ### On Push to main
 
@@ -99,6 +112,10 @@ Follow the same one-time setup steps as for Docker, but:
 * Create a separate Distr application with type `kubernetes`.
 * Add the application ID as `HELLO_DISTR_HELM_APPLICATION_ID` in your GitHub repository variables.
 
+By default, the chart deploys a single PostgreSQL instance as a StatefulSet using the official `postgres` image.
+Its password is generated on the first install and kept across upgrades (or taken from `postgresql.auth.password`
+or `postgresql.auth.existingSecret`). Set `postgresql.enabled=false` and configure `externalDatabase` to use an existing database instead.
+
 ### Common Requirements
 
 #### Showing the build version in the frontend
@@ -126,10 +143,9 @@ const out = JSON.stringify({version: env['VERSION'] || 'snapshot'}, null, 2)
 await writeFile('buildconfig/version.json', out);
 ```
 
-This script is hooked into the Next.js build process as `prebuild`, see `frontend/package.json`:
+This script runs as part of the Next.js build, see `frontend/package.json`:
 ```json
-"prebuild": "npm run buildconfig",
-"buildconfig": "node hack/update-frontend-version.js"
+"build": "node hack/update-frontend-version.js && next build"
 ```
 
 ### Production Docker Compose file and environment variables
@@ -174,12 +190,23 @@ After refreshing the UI, it should display the newly added message.
 
 ## Local Development
 
-**Postgres**
-
-You can install Postgres locally or use Docker to run it in a container.
+All tools are pinned in [`mise.toml`](mise.toml). After [installing mise](https://mise.jdx.dev/getting-started.html), run:
 
 ```shell
-docker compose up
+mise install   # install all tools
+mise run dev   # start PostgreSQL (docker compose), backend and frontend
 ```
 
-To start the backend or frontend, please consult the respective `README`s in the subdirectories.
+The frontend is then available at http://localhost:3000 and the backend at http://localhost:5000.
+
+Other useful tasks:
+
+```shell
+mise run lint        # run all linters
+mise run format      # format all code
+mise run test        # run unit tests
+mise run test:smoke  # build all images and smoke test the production docker compose stack
+mise run test:helm   # build all images and smoke test the Helm chart in a kind cluster
+```
+
+For more details, please consult the respective `README`s in the subdirectories.

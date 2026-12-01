@@ -1,37 +1,40 @@
 # hello-distr backend
 
-This is the Python backend server of `hello-distr`. 
-It connects to the postgres database and offers two JSON API endpoints
+This is the Python backend server of `hello-distr`.
+It connects to the postgres database and offers the following API endpoints:
+
+* `GET /health`
 * `GET /latest-message`
-* `POST /message`
+* `POST /messages`
+
+Dependencies are managed with [uv](https://docs.astral.sh/uv/) in [`pyproject.toml`](pyproject.toml)
+and locked in [`uv.lock`](uv.lock).
 
 ## Local development
 
-To create virtual environment, run the following command in terminal:
+Make sure to have a postgres instance running, e.g. by starting the one given in the [root docker compose file](../docker-compose.yaml):
 
 ```shell
-python -m venv .venv
+mise run dev:db
 ```
 
-To install dependencies, run the following command in terminal:
+To install the dependencies and run the application locally:
 
 ```shell
-pip install -r requirements.txt
+mise run dev:backend
 ```
 
-Make sure to have a postgres instance running, e.g. by starting the one given in the [root docker compose file](../docker-compose.yaml), with
+The server will be available at [http://127.0.0.1:5000](http://127.0.0.1:5000).
+
+To lint, format and test the backend:
 
 ```shell
-docker compose up -d
+mise run lint:backend
+mise run format:backend
+mise run test:backend
 ```
 
-To run the application locally
-
-```shell
-flask --app app --env-file .env.development run
-```
-
-The server will be available at [http://127.0.0.1:5000](). 
+To add or update a dependency, use `uv add <package>==<version>` (or edit `pyproject.toml` and run `uv lock`).
 
 **Create a message**
 

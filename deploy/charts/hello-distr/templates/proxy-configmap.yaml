@@ -6,8 +6,8 @@ metadata:
     {{- include "hello-distr.component.labels" (dict "component" "proxy" "context" .) | nindent 4 }}
 data:
   Caddyfile: |
-    {$HOST} {
-      log stderr
+    {$HELLO_DISTR_PROTOCOL}://{$HOST} {
+      log
       handle_path /api/* {
         reverse_proxy {{ include "hello-distr.fullname" . }}-backend:{{ .Values.backend.service.port }}
       }

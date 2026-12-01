@@ -6,11 +6,34 @@ on:
   pull_request:
   push:
     branches:
-      - "*"
+      - main
     tags:
       - "*"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
+  lint-test:
+    name: Lint and test
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup mise
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - name: Lint
+        run: mise run lint
+      - name: Test
+        run: mise run test
+      - name: Kubeconform self-test
+        run: mise run chart:validate:selftest
+
   build:
     name: Build ${{ matrix.service }}
     timeout-minutes: 20
@@ -73,16 +96,26 @@ jobs:
             VERSION=${{ github.ref_name }}
 
   smoke-test:
-    name: Smoke test
+    name: Smoke test (Docker Compose)
     timeout-minutes: 20
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run smoke test
         run: ./deploy/scripts/distr-smoke-test.sh
+
+  helm-smoke-test:
+    name: Smoke test (Helm)
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup mise
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - name: Run Helm smoke test
+        run: mise run test:helm
 
   build-chart:
     name: Build chart
@@ -98,7 +131,6 @@ jobs:
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
       - name: Build helm chart
         run: |
-          helm dependency build deploy/charts/hello-distr
           helm lint --strict deploy/charts/hello-distr
           helm package deploy/charts/hello-distr
       - name: Login to GitHub Container Registry
@@ -139,10 +171,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup helm
-        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-      - name: Build helm dependencies
-        run: helm dependency build deploy/charts/hello-distr
       - name: Login to GitHub Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -164,8 +192,8 @@ jobs:
           version: v0.80.0
       - name: Create Zarf package
         run: |
-          zarf package create deploy/zarf -a amd64 --set VERSION="${{ github.ref_name }}" --confirm
-          zarf package create deploy/zarf -a arm64 --set VERSION="${{ github.ref_name }}" --confirm
+          zarf package create deploy/zarf -a amd64 --set VERSION="$GITHUB_REF_NAME" --confirm
+          zarf package create deploy/zarf -a arm64 --set VERSION="$GITHUB_REF_NAME" --confirm
       # NOTE: publish to registry.distr.sh instead of demo-registry.distr.sh
       # when following this as a tutorial.
       # Publishing both architectures to the same reference creates a
@@ -190,16 +218,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup helm
-        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-      - name: Build helm dependencies
-        run: helm dependency build deploy/charts/hello-distr
-      - name: Login to GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup mise
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
       - name: Validate with kubeconform
         run: ./deploy/scripts/distr-compatibility-matrix.sh ${{ matrix.kubernetes-version }}
       - name: Write job summary
@@ -270,12 +290,12 @@ jobs:
         if: ${{ startsWith(github.ref, 'refs/tags/') }}
         run: |
           for service in backend frontend proxy jobs; do
-            docker pull "ghcr.io/distr-sh/hello-distr/${service}:${{ github.ref_name }}"
+            docker pull "ghcr.io/distr-sh/hello-distr/${service}:${GITHUB_REF_NAME}"
           done
       - name: Run vulnerability scan
         run: |
-          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
-            ./deploy/scripts/distr-vulnerability-scan.sh ci "${{ github.ref_name }}"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            ./deploy/scripts/distr-vulnerability-scan.sh ci "$GITHUB_REF_NAME"
           else
             ./deploy/scripts/distr-vulnerability-scan.sh
           fi
@@ -294,7 +314,7 @@ jobs:
   distr-docker:
     name: Update Docker deployments
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [build, smoke-test, vulnerability-scan]
+    needs: [build, lint-test, smoke-test, vulnerability-scan]
     strategy:
       matrix:
         include:
@@ -339,12 +359,14 @@ jobs:
 
       - name: Print Application Version ID
         id: output
-        run: echo "${{ steps.distr-create-version.outputs.created-version-id }}"
+        env:
+          VERSION_ID: ${{ steps.distr-create-version.outputs.created-version-id }}
+        run: echo "$VERSION_ID"
 
   distr-kubernetes:
     name: Update Kubernetes deployments
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [build-chart, compatibility-matrix-report, smoke-test, vulnerability-scan]
+    needs: [build-chart, lint-test, helm-smoke-test, compatibility-matrix-report, vulnerability-scan]
     timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
@@ -390,4 +412,6 @@ jobs:
             ]
 
       - name: Print Application Version ID
-        run: echo "${{ steps.distr-create-version.outputs.created-version-id }}"
+        env:
+          VERSION_ID: ${{ steps.distr-create-version.outputs.created-version-id }}
+        run: echo "$VERSION_ID"

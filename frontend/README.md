@@ -1,19 +1,19 @@
 # hello-distr frontend
 
-This is a tiny web application in next.js for Distr demonstration purposes.
+This is a tiny Next.js web application for Distr demonstration purposes.
+It uses Tailwind CSS with the [HeroUI](https://www.heroui.com/) theme.
 
-It is based on the [hero-ui next.js template](https://www.heroui.com/docs/frameworks/nextjs) for creating applications using Next.js 14 (app directory) and HeroUI (v2).
-
-### Install dependencies
-
-You can use one of them `npm`, `yarn`, `pnpm`, `bun`, Example using `npm`:
-
-```shell
-npm install
-```
+Dependencies are managed with [pnpm](https://pnpm.io/).
 
 ### Run the development server
 
 ```shell
-npm run dev
+mise run dev:frontend
+```
+
+### Lint, type check and format
+
+```shell
+mise run lint:frontend
+mise run format:frontend
 ```

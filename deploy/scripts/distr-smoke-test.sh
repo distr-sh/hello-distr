@@ -22,14 +22,13 @@ export HELLO_DISTR_DB_USER="hello-distr"
 export HELLO_DISTR_DB_PASSWORD="smoke-test"
 export HELLO_DISTR_SMOKE_TEST_PORT="${HELLO_DISTR_SMOKE_TEST_PORT:-8080}"
 
+SMOKE_MESSAGE_FILE="$(mktemp)"
+export SMOKE_MESSAGE_FILE
+
 COMPOSE=(docker compose
   --project-name hello-distr-smoke-test
   -f deploy/docker-compose.yaml
   -f deploy/docker-compose.smoke-test.yaml)
-
-BASE_URL="http://${HELLO_DISTR_HOST}:${HELLO_DISTR_SMOKE_TEST_PORT}"
-CURL=(curl --silent --show-error --fail --max-time 10
-  --resolve "${HELLO_DISTR_HOST}:${HELLO_DISTR_SMOKE_TEST_PORT}:127.0.0.1")
 
 cleanup() {
   local exit_code=$?
@@ -41,6 +40,7 @@ cleanup() {
   if [ "${KEEP_RUNNING:-0}" != "1" ]; then
     "${COMPOSE[@]}" down --volumes --remove-orphans || true
   fi
+  rm -f "$SMOKE_MESSAGE_FILE"
   exit "$exit_code"
 }
 trap cleanup EXIT
@@ -48,21 +48,11 @@ trap cleanup EXIT
 echo "Building images and starting the stack..."
 "${COMPOSE[@]}" up --build --detach --wait --wait-timeout 300
 
-echo "Checking backend health through the proxy..."
-"${CURL[@]}" "${BASE_URL}/api/health"
-echo
+./deploy/scripts/distr-smoke-checks.sh "http://127.0.0.1:${HELLO_DISTR_SMOKE_TEST_PORT}" "$HELLO_DISTR_HOST"
 
-echo "Checking message round trip through the proxy..."
-message="smoke test $(date +%s)"
-"${CURL[@]}" -X POST -H "Content-Type: application/json" \
-  -d "{\"text\": \"${message}\"}" "${BASE_URL}/api/messages" >/dev/null
-latest="$("${CURL[@]}" "${BASE_URL}/api/latest-message")"
-if [ "$latest" != "$message" ]; then
-  echo "Expected latest message '${message}', got '${latest}'" >&2
-  exit 1
-fi
-
-echo "Checking frontend through the proxy..."
-"${CURL[@]}" -o /dev/null "${BASE_URL}/"
+echo "Restarting the stack to check that data survives a restart..."
+"${COMPOSE[@]}" restart
+"${COMPOSE[@]}" up --detach --wait --wait-timeout 300
+./deploy/scripts/distr-smoke-checks.sh "http://127.0.0.1:${HELLO_DISTR_SMOKE_TEST_PORT}" "$HELLO_DISTR_HOST"
 
 echo "Smoke test passed."

@@ -1,0 +1,18 @@
+{{- if .Values.postgresql.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "hello-distr.postgresql.fullname" . }}
+  labels:
+    {{- include "hello-distr.component.labels" (dict "component" "postgresql" "context" .) | nindent 4 }}
+spec:
+  type: ClusterIP
+  clusterIP: None
+  ports:
+    - name: postgresql
+      port: {{ .Values.postgresql.service.port }}
+      targetPort: postgresql
+      protocol: TCP
+  selector:
+    {{- include "hello-distr.component.selectorLabels" (dict "component" "postgresql" "context" .) | nindent 4 }}
+{{- end }}

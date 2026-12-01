@@ -12,8 +12,3 @@ home: https://github.com/distr-sh/hello-distr
 type: application
 version: 0.4.38
 appVersion: 0.4.38
-dependencies:
-  - name: postgresql
-    repository: oci://registry-1.docker.io/bitnamicharts
-    version: 16.x.x
-    condition: postgresql.enabled

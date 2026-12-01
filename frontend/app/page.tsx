@@ -1,5 +1,3 @@
-import { Button } from "@heroui/button";
-
 import { siteConfig } from "@/config/site";
 import { title, subtitle } from "@/components/primitives";
 import { GithubIcon, BookIcon } from "@/components/icons";
@@ -46,19 +44,33 @@ export default async function Home() {
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-3">
               <div className="p-2.5 bg-primary-100 dark:bg-primary-900/50 rounded-xl group-hover:scale-110 transition-transform duration-300">
-                <BookIcon size={24} className="text-primary-600 dark:text-primary-400" />
+                <BookIcon
+                  size={24}
+                  className="text-primary-600 dark:text-primary-400"
+                />
               </div>
               <h3 className="text-xl font-bold text-primary-900 dark:text-primary-100">
                 Documentation
               </h3>
             </div>
             <p className="text-sm text-default-600 dark:text-default-400 leading-relaxed">
-              Learn how to get started, integrate, and make the most of Distr with comprehensive guides and examples.
+              Learn how to get started, integrate, and make the most of Distr
+              with comprehensive guides and examples.
             </p>
             <div className="mt-4 flex items-center text-primary-600 dark:text-primary-400 font-semibold text-sm group-hover:translate-x-1 transition-transform duration-300">
               Read the docs
-              <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              <svg
+                className="ml-1 w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
               </svg>
             </div>
           </div>
@@ -76,19 +88,33 @@ export default async function Home() {
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-3">
               <div className="p-2.5 bg-default-200 dark:bg-default-800/50 rounded-xl group-hover:scale-110 transition-transform duration-300">
-                <GithubIcon size={24} className="text-default-700 dark:text-default-300" />
+                <GithubIcon
+                  size={24}
+                  className="text-default-700 dark:text-default-300"
+                />
               </div>
               <h3 className="text-xl font-bold text-default-900 dark:text-default-100">
                 GitHub
               </h3>
             </div>
             <p className="text-sm text-default-600 dark:text-default-400 leading-relaxed">
-              Explore the source code, contribute to the project, report issues, and join our community of developers.
+              Explore the source code, contribute to the project, report issues,
+              and join our community of developers.
             </p>
             <div className="mt-4 flex items-center text-default-700 dark:text-default-300 font-semibold text-sm group-hover:translate-x-1 transition-transform duration-300">
               View on GitHub
-              <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              <svg
+                className="ml-1 w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
               </svg>
             </div>
           </div>

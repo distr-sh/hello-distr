@@ -9,7 +9,7 @@ metadata:
 spec:
   containers:
     - name: wget
-      image: busybox
+      image: busybox:1.38.0-musl
       command: ['wget']
       args: ['{{ include "hello-distr.fullname" . }}-backend:{{ .Values.backend.service.port }}/health']
   restartPolicy: Never

@@ -55,8 +55,6 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           env:
-            - name: NEXT_PUBLIC_API_URL
-              value: "{{ .Values.config.protocol }}://{{ .Values.config.host }}/api"
             - name: API_URL
               value: "http://{{ include "hello-distr.fullname" . }}-backend:{{ .Values.backend.service.port }}"
             {{- include "hello-distr.sharedEnv" . | nindent 12 }}

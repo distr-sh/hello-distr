@@ -15,7 +15,8 @@ x-default-logging: &default-logging
 
 services:
   postgres:
-    image: "postgres:19.0-alpine3.23"
+    image: "postgres:19.0-alpine3.24"
+    restart: unless-stopped
     logging: *default-logging
     environment:
       <<: *shared-env
@@ -32,6 +33,7 @@ services:
 
   backend:
     image: ghcr.io/distr-sh/hello-distr/backend:0.4.38 # x-release-please-version
+    restart: unless-stopped
     logging: *default-logging
     environment:
       <<: *shared-env
@@ -53,23 +55,22 @@ services:
 
   frontend:
     image: ghcr.io/distr-sh/hello-distr/frontend:0.4.38 # x-release-please-version
+    restart: unless-stopped
     logging: *default-logging
     environment:
       <<: *shared-env
-      NEXT_PUBLIC_API_URL: "${HELLO_DISTR_PROTOCOL:-http}://${HELLO_DISTR_HOST:?error}/api"
     depends_on:
       backend:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000"]
       interval: 5s
-    extra_hosts:
-      - "${HELLO_DISTR_HOST:?error}=host-gateway"
     networks:
       - app_network
 
   proxy:
     image: ghcr.io/distr-sh/hello-distr/proxy:0.4.38 # x-release-please-version
+    restart: unless-stopped
     logging: *default-logging
     environment:
       <<: *shared-env
@@ -83,13 +84,14 @@ services:
       frontend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
       interval: 5s
     networks:
       - app_network
 
   jobs:
     image: ghcr.io/distr-sh/hello-distr/jobs:0.4.38 # x-release-please-version
+    restart: unless-stopped
     logging: *default-logging
     depends_on:
       backend:

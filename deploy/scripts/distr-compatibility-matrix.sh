@@ -122,8 +122,6 @@ validate_version() {
 
 # --- Main ---
 
-helm dependency build "$CHART_DIR" 2>/dev/null
-
 if [ $# -ge 1 ]; then
   # Single-version mode (CI)
   validate_version "$1"

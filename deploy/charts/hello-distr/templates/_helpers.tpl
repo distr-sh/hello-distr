@@ -10,7 +10,7 @@ Create a default fully qualified postgresql name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 */}}
 {{- define "hello-distr.postgresql.fullname" -}}
-{{- include "common.names.dependency.fullname" (dict "chartName" "postgresql" "chartValues" .Values.postgresql "context" $) -}}
+{{- printf "%s-postgresql" (include "hello-distr.fullname" .) | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
 {{/*
@@ -99,11 +99,7 @@ Return the PostgreSQL Hostname
 */}}
 {{- define "hello-distr.databaseHost" -}}
 {{- if .Values.postgresql.enabled }}
-  {{- if eq .Values.postgresql.architecture "replication" }}
-    {{- printf "%s-%s" (include "hello-distr.postgresql.fullname" .) "primary" | trunc 63 | trimSuffix "-" -}}
-  {{- else -}}
-    {{- print (include "hello-distr.postgresql.fullname" .) -}}
-  {{- end -}}
+  {{- print (include "hello-distr.postgresql.fullname" .) -}}
 {{- else -}}
   {{- print .Values.externalDatabase.host -}}
 {{- end -}}
@@ -114,7 +110,7 @@ Return the PostgreSQL Port
 */}}
 {{- define "hello-distr.databasePort" -}}
 {{- if .Values.postgresql.enabled }}
-    {{- print .Values.postgresql.service.ports.postgresql -}}
+    {{- print .Values.postgresql.service.port -}}
 {{- else -}}
     {{- printf "%d" (.Values.externalDatabase.port | int ) -}}
 {{- end -}}

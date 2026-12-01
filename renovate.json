@@ -6,5 +6,45 @@
   ],
   "automerge": true,
   "automergeType": "pr",
-  "ignoreTests": false
+  "ignoreTests": false,
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "description": "Versions annotated with a '# renovate:' comment, e.g. ARGs in Dockerfiles",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\S+?=(?<currentValue>\\S+)"
+      ]
+    },
+    {
+      "description": "Third-party images bundled in the Zarf package",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)zarf\\.yaml$/"],
+      "matchStrings": [
+        "- \"(?<depName>docker\\.io/[^:\"]+):(?<currentValue>[^\"#]+)\""
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Own images are versioned by release-please",
+      "matchPackageNames": ["ghcr.io/distr-sh/hello-distr/**"],
+      "enabled": false
+    },
+    {
+      "description": "PostgreSQL major upgrades require a data migration of existing deployments",
+      "matchPackageNames": ["postgres", "docker.io/library/postgres"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Keep PostgreSQL versions in sync across compose, Helm and Zarf",
+      "matchPackageNames": ["postgres", "docker.io/library/postgres"],
+      "groupName": "postgres"
+    }
+  ]
 }

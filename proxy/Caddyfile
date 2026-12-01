@@ -1,7 +1,11 @@
 {$HELLO_DISTR_PROTOCOL}://{$HOST} {
-	log stderr
+	log
 	handle_path /api/* {
 		reverse_proxy backend:5000
 	}
 	reverse_proxy frontend:3000
+}
+
+:8080 {
+	respond /healthz 200
 }

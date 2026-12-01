@@ -1,0 +1,4 @@
+allowBuilds:
+  "@heroui/shared-utils": true
+  sharp: true
+  unrs-resolver: true

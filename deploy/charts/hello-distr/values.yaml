@@ -123,20 +123,43 @@ nodeSelector: {}
 tolerations: []
 affinity: {}
 
-# PostgreSQL subchart (Bitnami)
+# Built-in PostgreSQL (single instance StatefulSet using the official postgres image)
 postgresql:
   enabled: true
+  image:
+    repository: postgres
+    tag: "19.0-alpine3.24"
+    pullPolicy: IfNotPresent
   auth:
     username: "hello-distr"
-    password: "hello-distr"
+    # Generated on first install and kept across upgrades if empty.
+    # Must be URL-safe, because it is used in the database connection URI.
+    password: ""
     database: "hello-distr"
+    # Name of an existing secret with the password in the key "password"
     existingSecret: ""
-  architecture: standalone
   service:
-    ports:
-      postgresql: 5432
-  image:
-    repository: bitnamilegacy/postgresql
+    port: 5432
+  persistence:
+    enabled: true
+    size: 1Gi
+    storageClass: ""
+    accessModes:
+      - ReadWriteOnce
+  resources: {}
+  # uid/gid 70 is the postgres user of the alpine based postgres image
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 70
+    runAsGroup: 70
+    fsGroup: 70
+    seccompProfile:
+      type: RuntimeDefault
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
 
 # External database (when postgresql.enabled=false)
 externalDatabase:

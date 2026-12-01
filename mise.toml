@@ -1,78 +1,148 @@
 [tools]
-node = "24"
+node = "26.14.0"
+pnpm = "12.25.1"
 python = "3.15.2"
+uv = "0.13.10"
+helm = "4.3.2"
+kubectl = "1.37.3"
+kind = "0.33.0"
 kubeconform = "0.8.0"
 osv-scanner = "2.7.1"
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
 
 [env]
 _.file = ['backend/.env.development']
 
+[settings]
+experimental = true
+
 [tasks."deps:frontend"]
-run = 'cd frontend && npm install'
-sources = ["frontend/package.json", "frontend/package-lock.json"]
 description = 'Install frontend dependencies'
+dir = 'frontend'
+run = 'pnpm install --frozen-lockfile'
+sources = ["package.json", "pnpm-lock.yaml"]
+outputs = ["node_modules/.pnpm/lock.yaml"]
 
 [tasks."deps:backend"]
-run = 'cd backend && python -m venv .venv && .venv/bin/pip install -r requirements.txt'
-sources = ["backend/requirements.txt"]
-description = 'Install backend dependencies and create virtual environment'
+description = 'Install backend dependencies into backend/.venv'
+dir = 'backend'
+run = 'uv sync --locked'
+sources = ["pyproject.toml", "uv.lock"]
+outputs = [".venv/pyvenv.cfg"]
 
 [tasks.deps]
 description = 'Install all dependencies'
 depends = ["deps:frontend", "deps:backend"]
 
+[tasks."dev:db"]
+description = 'Start the local PostgreSQL database (docker compose)'
+run = 'docker compose up --detach --wait'
+
 [tasks."dev:frontend"]
-run = 'cd frontend && npm run dev'
 description = 'Start frontend dev server (port 3000)'
+dir = 'frontend'
+run = 'pnpm run dev'
 depends = ["deps:frontend"]
 
 [tasks."dev:backend"]
-run = 'cd backend && .venv/bin/flask --app app --env-file .env.development run'
 description = 'Start backend dev server (port 5000)'
+dir = 'backend'
+run = 'uv run flask --app app --env-file .env.development run'
 depends = ["deps:backend"]
-
-[tasks."build:frontend"]
-run = 'cd frontend && npm run build'
-description = 'Build frontend for production'
-depends = ["deps:frontend"]
-
-[tasks."start:frontend"]
-run = 'cd frontend && npm run start'
-description = 'Start frontend production server'
-depends = ["build:frontend"]
-
-[tasks.lint]
-run = 'cd frontend && npm run lint'
-description = 'Run frontend linter'
-depends = ["deps:frontend"]
 
 [tasks.dev]
 alias = "serve"
-description = 'Start backend and frontend for development'
+description = 'Start database, backend and frontend for development'
+depends = ["dev:db", "deps"]
 run = '''
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-echo "Starting backend on port 5000..."
-cd backend && .venv/bin/flask --app app --env-file .env.development run &
+(cd backend && uv run flask --app app --env-file .env.development run) &
 BACKEND_PID=$!
-
-echo "Starting frontend on port 3000..."
-cd frontend && npm run dev &
+(cd frontend && pnpm run dev) &
 FRONTEND_PID=$!
+trap 'kill $BACKEND_PID $FRONTEND_PID' EXIT
 
-echo ""
-echo "Services started:"
-echo "  Frontend: http://localhost:3000"
-echo "  Backend:  http://localhost:5000"
-echo ""
-echo "Press Ctrl+C to stop all services"
-
-trap "kill $BACKEND_PID $FRONTEND_PID" EXIT
-
+echo "Frontend: http://localhost:3000"
+echo "Backend:  http://localhost:5000"
 wait
 '''
-depends = ["deps"]
+
+[tasks."build:frontend"]
+description = 'Build frontend for production'
+dir = 'frontend'
+run = 'pnpm run build'
+depends = ["deps:frontend"]
+
+[tasks."start:frontend"]
+description = 'Start frontend production server'
+dir = 'frontend'
+run = 'pnpm run start'
+depends = ["build:frontend"]
+
+[tasks."lint:backend"]
+description = 'Lint and check formatting of the backend'
+dir = 'backend'
+run = ['uv run ruff check', 'uv run ruff format --check']
+depends = ["deps:backend"]
+
+[tasks."lint:frontend"]
+description = 'Lint, type check and check formatting of the frontend'
+dir = 'frontend'
+run = ['pnpm run lint', 'pnpm run typecheck', 'pnpm run format:check']
+depends = ["deps:frontend"]
+
+[tasks."lint:chart"]
+description = 'Lint the Helm chart'
+run = 'helm lint --strict deploy/charts/hello-distr'
+
+[tasks."lint:workflows"]
+description = 'Lint GitHub Actions workflows'
+run = 'actionlint'
+
+[tasks."lint:scripts"]
+description = 'Lint shell scripts'
+run = 'shellcheck deploy/scripts/*.sh'
+
+[tasks.lint]
+description = 'Run all linters'
+depends = ["lint:backend", "lint:frontend", "lint:chart", "lint:workflows", "lint:scripts"]
+
+[tasks."format:backend"]
+description = 'Format the backend'
+dir = 'backend'
+run = ['uv run ruff check --fix', 'uv run ruff format']
+depends = ["deps:backend"]
+
+[tasks."format:frontend"]
+description = 'Format the frontend'
+dir = 'frontend'
+run = ['pnpm run lint --fix', 'pnpm run format']
+depends = ["deps:frontend"]
+
+[tasks.format]
+description = 'Format all code'
+depends = ["format:backend", "format:frontend"]
+
+[tasks."test:backend"]
+description = 'Run backend unit tests'
+dir = 'backend'
+run = 'uv run pytest'
+depends = ["deps:backend"]
+
+[tasks.test]
+description = 'Run all unit tests'
+depends = ["test:backend"]
+
+[tasks."test:smoke"]
+description = 'Build all images and smoke test the production docker compose stack'
+run = './deploy/scripts/distr-smoke-test.sh'
+
+[tasks."test:helm"]
+description = 'Build all images and smoke test the Helm chart in a kind cluster'
+run = './deploy/scripts/distr-helm-smoke-test.sh'
 
 [tasks."chart:validate"]
 description = 'Validate Helm chart with kubeconform across Kubernetes versions'
@@ -81,10 +151,6 @@ run = './deploy/scripts/distr-compatibility-matrix.sh'
 [tasks."chart:validate:selftest"]
 description = 'Run kubeconform self-tests'
 run = './deploy/scripts/distr-compatibility-matrix-selftest.sh'
-
-[tasks."test:smoke"]
-description = 'Build all images and smoke test the production docker compose stack'
-run = './deploy/scripts/distr-smoke-test.sh'
 
 [tasks."vulnerability:scan"]
 description = 'Scan dependencies for known vulnerabilities using osv-scanner'
