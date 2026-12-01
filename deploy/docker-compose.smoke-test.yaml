@@ -1,0 +1,21 @@
+# Override for deploy/docker-compose.yaml that builds all images from source.
+# Used by deploy/scripts/distr-smoke-test.sh, see there for usage.
+
+services:
+  backend:
+    image: hello-distr/backend:smoke-test
+    build: ../backend
+
+  frontend:
+    image: hello-distr/frontend:smoke-test
+    build: ../frontend
+
+  proxy:
+    image: hello-distr/proxy:smoke-test
+    build: ../proxy
+    ports: !override
+      - "${HELLO_DISTR_SMOKE_TEST_PORT:-8080}:80"
+
+  jobs:
+    image: hello-distr/jobs:smoke-test
+    build: ../jobs

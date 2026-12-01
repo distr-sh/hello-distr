@@ -72,6 +72,18 @@ jobs:
           build-args: |
             VERSION=${{ github.ref_name }}
 
+  smoke-test:
+    name: Smoke test
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run smoke test
+        run: ./deploy/scripts/distr-smoke-test.sh
+
   build-chart:
     name: Build chart
     needs: build
@@ -282,7 +294,7 @@ jobs:
   distr-docker:
     name: Update Docker deployments
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [build, vulnerability-scan]
+    needs: [build, smoke-test, vulnerability-scan]
     strategy:
       matrix:
         include:
@@ -332,7 +344,7 @@ jobs:
   distr-kubernetes:
     name: Update Kubernetes deployments
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [build-chart, compatibility-matrix-report, vulnerability-scan]
+    needs: [build-chart, compatibility-matrix-report, smoke-test, vulnerability-scan]
     timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:

@@ -82,6 +82,10 @@ run = './deploy/scripts/distr-compatibility-matrix.sh'
 description = 'Run kubeconform self-tests'
 run = './deploy/scripts/distr-compatibility-matrix-selftest.sh'
 
+[tasks."test:smoke"]
+description = 'Build all images and smoke test the production docker compose stack'
+run = './deploy/scripts/distr-smoke-test.sh'
+
 [tasks."vulnerability:scan"]
 description = 'Scan dependencies for known vulnerabilities using osv-scanner'
 run = './deploy/scripts/distr-vulnerability-scan.sh'
