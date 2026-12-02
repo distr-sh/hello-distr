@@ -1,5 +1,35 @@
 # Changelog
 
+## [1.0.0](https://github.com/distr-sh/hello-distr/compare/0.4.38...1.0.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* The Helm chart no longer uses the Bitnami PostgreSQL subchart but a built-in Postgres 19 StatefulSet. Existing Helm installations start with a new, empty database, so migrate data manually (e.g. with pg_dump/pg_restore) if needed. The postgresql values changed: postgresql.architecture, postgresql.service.ports.postgresql and the Bitnami image settings were removed in favor of postgresql.image, postgresql.service.port and postgresql.persistence.
+
+### Bug Fixes
+
+* **backend:** use psycopg 3 driver required by SQLAlchemy 2.1 ([6516b94](https://github.com/distr-sh/hello-distr/commit/6516b941b55d7f56420617c7d694e34fbac06893))
+
+
+### Other
+
+* **deps:** update dependency tailwind-merge to v3.7.2 ([#1037](https://github.com/distr-sh/hello-distr/issues/1037)) ([587dc3c](https://github.com/distr-sh/hello-distr/commit/587dc3ca064f66ad300ab187d191d9100a70db87))
+* **deps:** update dependency typescript to v7 ([#814](https://github.com/distr-sh/hello-distr/issues/814)) ([deee5ff](https://github.com/distr-sh/hello-distr/commit/deee5ff6ef1b5bacf6d1702c14d39572995c3555))
+* **deps:** update dependency uv to v0.13.12 ([#1040](https://github.com/distr-sh/hello-distr/issues/1040)) ([d524848](https://github.com/distr-sh/hello-distr/commit/d524848d8b6c4ef8ecb6c1461941c052c6d881a9))
+* **deps:** update distr-sh/distr-create-version-action action to v1.9.0 ([#1035](https://github.com/distr-sh/hello-distr/issues/1035)) ([881271f](https://github.com/distr-sh/hello-distr/commit/881271f661c31205d2cb89fc07030161e92e8afe))
+* **deps:** update eslint monorepo to v10 ([#599](https://github.com/distr-sh/hello-distr/issues/599)) ([b79cb41](https://github.com/distr-sh/hello-distr/commit/b79cb413c931ee480d226c268dd050ce95f829b1))
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.13.12 ([#1041](https://github.com/distr-sh/hello-distr/issues/1041)) ([d12f908](https://github.com/distr-sh/hello-distr/commit/d12f908b3c2fca31202896a12b486afc5aa71c88))
+* **deps:** update jdx/mise-action action to v5.5.0 ([#1042](https://github.com/distr-sh/hello-distr/issues/1042)) ([8f012f8](https://github.com/distr-sh/hello-distr/commit/8f012f8075a88a923b2e8ebc4336b30368c259e7))
+* fix docker compose interval ([2f4f157](https://github.com/distr-sh/hello-distr/commit/2f4f157c5bcd7000e5cbec9712a3a9f0b5ea9e2b))
+* **main:** release 1.0.0 ([#1036](https://github.com/distr-sh/hello-distr/issues/1036)) ([021d917](https://github.com/distr-sh/hello-distr/commit/021d9175e1fb787ee52dc72b3a4f3ff2bf79911d))
+* release 1.0.0 ([ebbd2f8](https://github.com/distr-sh/hello-distr/commit/ebbd2f8cf519694f57cfc6bf47844525314179dd))
+
+
+### Refactoring
+
+* update dependencies, harden all components and upgrade to Postgres 19 ([2adf514](https://github.com/distr-sh/hello-distr/commit/2adf514c6f9d671518f78de699f805a625e2a832))
+
 ## [0.4.38](https://github.com/distr-sh/hello-distr/compare/0.4.37...0.4.38) (2026-11-28)
 
 
