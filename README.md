@@ -24,18 +24,20 @@ We make use of:
 Apart from a directory for the code, config and `Dockerfile` for each application component (`backend`, `frontend`, `proxy`, `jobs`), 
 there are the following deployment specific files/directories:
 
-* `.github/workflows/hello-distr.yaml`: The main CI/CD workflow — builds all services, builds and validates the Helm chart, and pushes versions to Distr.
+* `.github/workflows/build.yaml`: The CI workflow — lints, tests and builds all services, builds and validates the Helm chart.
+  For tags, it also publishes the images, the Helm chart and the Zarf package.
+* `.github/workflows/release.yaml`: The release workflow for tags — runs the build workflow and, once it succeeded, creates the versions in Distr.
 * `.github/workflows/release-please.yaml`: The Release Please workflow for automated releases.
 * `deploy/`: Contains the [production Docker Compose file](deploy/docker-compose.yaml), an [environment template](deploy/env.template), 
   a [Helm chart](deploy/charts/hello-distr/), a [Zarf package](deploy/zarf/zarf.yaml) and [CI scripts](deploy/scripts/)
   for Helm chart validation, vulnerability scanning and smoke tests.
   These will be uploaded to Distr using the [`distr-create-version-action`](https://github.com/distr-sh/distr-create-version-action), 
-  as defined in the [hello-distr workflow](.github/workflows/hello-distr.yaml).
+  as defined in the [release workflow](.github/workflows/release.yaml).
 * `release-please-config.json`: Contains the config for the Release Please action.
 
 ## How it works
 
-The [hello-distr workflow](.github/workflows/hello-distr.yaml) behaves differently depending on the trigger. 
+The [build workflow](.github/workflows/build.yaml) behaves differently depending on the trigger. 
 For example, when opening a PR after or during feature development, 
 we want the docker build to run, but of course the built image should not be published or released yet.
 
@@ -57,6 +59,8 @@ Additionally:
 New versions are only released to Distr if all of these checks pass. Both smoke tests can be run locally with
 `mise run test:smoke` and `mise run test:helm`.
 
+The Release Please pull request skips all of these jobs, because it only bumps versions of what `main` has already checked.
+
 ### On Push to main
 
 When pushing to `main`, e.g. by merging a PR, the docker images are built again.
@@ -75,13 +79,14 @@ After testing and making sure everything is ready to release, you can approve an
 push a tag with the new version name to the repository.
 However you can also push a tag by yourself — it will also start the defined workflows. 
 
-The `build` job runs again, but this time, as the triggering event is a tag push, it will also log in to
-the GitHub registry before the build, push the resulting multi-platform images (`linux/amd64`, `linux/arm64`) to the registry,
-and build and push the Helm chart to `oci://ghcr.io/distr-sh/charts`.
+The tag push starts the [release workflow](.github/workflows/release.yaml), which runs the whole build workflow again.
+This time it also logs in to the registries, pushes the resulting multi-platform images (`linux/amd64`, `linux/arm64`),
+pushes the Helm chart to `oci://ghcr.io/distr-sh/charts` and publishes the Zarf package.
+Only once all of that succeeded, the release workflow creates the new versions in Distr.
 
 #### Releasing a new Distr application version (Docker)
 
-On release, the `distr-docker` job in the [hello-distr workflow](.github/workflows/hello-distr.yaml) is started, 
+On release, the `distr-docker` job in the [release workflow](.github/workflows/release.yaml) is started, 
 which uploads the artifacts in `deploy/` (`docker-compose.yaml` and `env.template`) to the Distr Hub, 
 and makes the new version available to you and your customers. The used version name is the pushed git tag. 
 
@@ -125,7 +130,7 @@ To that end we can pass the version name (i.e. the git tag) to the environment o
 writes this version into a `version.json` file inside the app. The version defined in this file will then be displayed in a 
 frontend component. 
 
-To add the argument to the docker build (see `.github/workflows/hello-distr.yaml`):
+To add the argument to the docker build (see `.github/workflows/build.yaml`):
 ```yaml
 build-args: |
   VERSION=${{ github.ref_name }}

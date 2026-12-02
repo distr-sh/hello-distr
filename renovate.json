@@ -36,6 +36,11 @@
       "enabled": false
     },
     {
+      "description": "typescript-eslint (used by eslint-config-next) does not support TypeScript 7 yet, see https://github.com/typescript-eslint/typescript-eslint/issues/10940",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "PostgreSQL major upgrades require a data migration of existing deployments",
       "matchPackageNames": ["postgres", "docker.io/library/postgres"],
       "matchUpdateTypes": ["major"],
