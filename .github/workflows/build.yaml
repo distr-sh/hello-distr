@@ -316,3 +316,32 @@ jobs:
           path: |
             vulnerability-scan.md
             vulnerability-scan.json
+
+  ci:
+    name: CI
+    # The only required status check: skipped matrix jobs report unexpanded names like "Build ${{ matrix.service }}",
+    # so branch protection cannot require them directly. Skipped jobs (e.g. on the release pull request) count as passed.
+    needs:
+      - lint-test
+      - build
+      - smoke-test
+      - helm-smoke-test
+      - build-chart
+      - build-zarf
+      - validate-chart
+      - compatibility-matrix-report
+      - vulnerability-scan
+    if: ${{ always() }}
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results of all jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" = failure ] || [ "$result" = cancelled ]; then
+              exit 1
+            fi
+          done

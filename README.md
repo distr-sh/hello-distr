@@ -60,6 +60,7 @@ New versions are only released to Distr if all of these checks pass. Both smoke 
 `mise run test:smoke` and `mise run test:helm`.
 
 The Release Please pull request skips all of these jobs, because it only bumps versions of what `main` has already checked.
+The `CI` job aggregates the results of all jobs and is the only required status check for `main`.
 
 ### On Push to main
 
