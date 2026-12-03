@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/distr-sh/hello-distr/compare/1.0.0...1.0.1) (2026-12-03)
+
+
+### Other
+
+* **deps:** update pnpm to v12.26.0 ([#1049](https://github.com/distr-sh/hello-distr/issues/1049)) ([2165d3a](https://github.com/distr-sh/hello-distr/commit/2165d3a8b3820b2d13dcc8692d71349bc574c5c8))
+
 ## [1.0.0](https://github.com/distr-sh/hello-distr/compare/0.4.38...1.0.0) (2026-12-02)
 
 
