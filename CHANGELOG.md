@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.2](https://github.com/distr-sh/hello-distr/compare/1.0.1...1.0.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.0 ([#1046](https://github.com/distr-sh/hello-distr/issues/1046)) ([21e3268](https://github.com/distr-sh/hello-distr/commit/21e3268bb5a55ee96c6c8c19aa5df9fb96c7effd))
+
+
+### Other
+
+* **deps:** update dependency eslint-config-next to v16.5.0 ([#1045](https://github.com/distr-sh/hello-distr/issues/1045)) ([7993499](https://github.com/distr-sh/hello-distr/commit/7993499eb65cfded6fa5d6effaad8d7981a0ff90))
+
 ## [1.0.1](https://github.com/distr-sh/hello-distr/compare/1.0.0...1.0.1) (2026-12-03)
 
 
