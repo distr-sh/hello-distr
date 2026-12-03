@@ -31,7 +31,7 @@ services:
       - app_network
 
   backend:
-    image: ghcr.io/distr-sh/hello-distr/backend:1.0.0 # x-release-please-version
+    image: ghcr.io/distr-sh/hello-distr/backend:1.0.1 # x-release-please-version
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -53,7 +53,7 @@ services:
       - app_network
 
   frontend:
-    image: ghcr.io/distr-sh/hello-distr/frontend:1.0.0 # x-release-please-version
+    image: ghcr.io/distr-sh/hello-distr/frontend:1.0.1 # x-release-please-version
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -68,7 +68,7 @@ services:
       - app_network
 
   proxy:
-    image: ghcr.io/distr-sh/hello-distr/proxy:1.0.0 # x-release-please-version
+    image: ghcr.io/distr-sh/hello-distr/proxy:1.0.1 # x-release-please-version
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -89,7 +89,7 @@ services:
       - app_network
 
   jobs:
-    image: ghcr.io/distr-sh/hello-distr/jobs:1.0.0 # x-release-please-version
+    image: ghcr.io/distr-sh/hello-distr/jobs:1.0.1 # x-release-please-version
     restart: unless-stopped
     logging: *default-logging
     depends_on:
