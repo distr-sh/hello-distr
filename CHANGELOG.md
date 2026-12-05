@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.3](https://github.com/distr-sh/hello-distr/compare/1.0.2...1.0.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update dependency sqlalchemy to v2.1.10 ([#1056](https://github.com/distr-sh/hello-distr/issues/1056)) ([c6219bb](https://github.com/distr-sh/hello-distr/commit/c6219bb03cbb86e7741dfe7744138d9188d661ab))
+
+
+### Other
+
+* **deps:** update alpine docker tag to v3.25.0 ([#1052](https://github.com/distr-sh/hello-distr/issues/1052)) ([2916f1d](https://github.com/distr-sh/hello-distr/commit/2916f1dcce404e3e00ef776f5408684717803fec))
+* **deps:** update dependency prettier to v3.10.2 ([#1048](https://github.com/distr-sh/hello-distr/issues/1048)) ([465007d](https://github.com/distr-sh/hello-distr/commit/465007dfba16d997ad65437fd4518dbe84264650))
+* **deps:** update dependency uv to v0.13.13 ([#1054](https://github.com/distr-sh/hello-distr/issues/1054)) ([5d63e8a](https://github.com/distr-sh/hello-distr/commit/5d63e8a60729224905ca00fb2065abaf186c0dfd))
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.13.13 ([#1055](https://github.com/distr-sh/hello-distr/issues/1055)) ([d4b1ed5](https://github.com/distr-sh/hello-distr/commit/d4b1ed56016148240185f820234f66d2b4ae3094))
+
 ## [1.0.2](https://github.com/distr-sh/hello-distr/compare/1.0.1...1.0.2) (2026-12-03)
 
 
