@@ -8,7 +8,7 @@ ENV PNPM_HOME=/pnpm \
 # corepack is no longer bundled with Node.js >= 25. It installs the pnpm version
 # pinned in the packageManager field of package.json.
 # renovate: datasource=npm depName=corepack
-ARG COREPACK_VERSION=0.36.0
+ARG COREPACK_VERSION=0.37.0
 RUN npm install --global corepack@${COREPACK_VERSION} && corepack enable pnpm
 
 FROM base AS deps
