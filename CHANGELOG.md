@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/distr-sh/hello-distr/compare/1.0.3...1.0.4) (2026-12-06)
+
+
+### Other
+
+* **deps:** update dependency corepack to v0.37.0 ([#1058](https://github.com/distr-sh/hello-distr/issues/1058)) ([0705cae](https://github.com/distr-sh/hello-distr/commit/0705caeeb9c46e3c2c8891a2010e270fef9259b5))
+
 ## [1.0.3](https://github.com/distr-sh/hello-distr/compare/1.0.2...1.0.3) (2026-12-05)
 
 
