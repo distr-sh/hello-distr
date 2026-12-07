@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.5](https://github.com/distr-sh/hello-distr/compare/1.0.4...1.0.5) (2026-12-07)
+
+
+### Other
+
+* **deps:** lock file maintenance ([#1061](https://github.com/distr-sh/hello-distr/issues/1061)) ([9fd0443](https://github.com/distr-sh/hello-distr/commit/9fd04438f37635d417273f0defcbd0d28251eb4e))
+* **deps:** update dependency helm to v4.3.3 ([#1060](https://github.com/distr-sh/hello-distr/issues/1060)) ([57a9dac](https://github.com/distr-sh/hello-distr/commit/57a9dac842dfb3cfe3ac307624aca794b8dc5727))
+
 ## [1.0.4](https://github.com/distr-sh/hello-distr/compare/1.0.3...1.0.4) (2026-12-06)
 
 
