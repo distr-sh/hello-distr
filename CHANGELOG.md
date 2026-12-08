@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.6](https://github.com/distr-sh/hello-distr/compare/1.0.5...1.0.6) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update dependency psycopg to v3.3.10 ([#1067](https://github.com/distr-sh/hello-distr/issues/1067)) ([714728c](https://github.com/distr-sh/hello-distr/commit/714728c47d080a037840c2777da2c8e00df42281))
+
+
+### Other
+
+* **deps:** update jdx/mise-action action to v5.6.0 ([#1065](https://github.com/distr-sh/hello-distr/issues/1065)) ([614e154](https://github.com/distr-sh/hello-distr/commit/614e154524b0f6bbc5009bac86e342bcad93e6e4))
+
 ## [1.0.5](https://github.com/distr-sh/hello-distr/compare/1.0.4...1.0.5) (2026-12-07)
 
 
