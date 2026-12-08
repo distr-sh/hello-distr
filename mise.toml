@@ -1,7 +1,7 @@
 [tools]
 node = "26.14.0"
 pnpm = "12.26.0"
-python = "3.15.2"
+python = "3.15.3"
 uv = "0.13.13"
 helm = "4.3.3"
 kubectl = "1.37.3"
