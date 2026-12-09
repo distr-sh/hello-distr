@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.0.7](https://github.com/distr-sh/hello-distr/compare/1.0.6...1.0.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.1 ([#1064](https://github.com/distr-sh/hello-distr/issues/1064)) ([cb22716](https://github.com/distr-sh/hello-distr/commit/cb22716cdb4cf28c3b3e886332dba0f79f217de0))
+
+
+### Other
+
+* **deps:** update dependency eslint-config-next to v16.5.1 ([#1063](https://github.com/distr-sh/hello-distr/issues/1063)) ([46308b1](https://github.com/distr-sh/hello-distr/commit/46308b1673e26cba09a4d815bbc2179efe8a53c3))
+* **deps:** update dependency eslint-config-prettier to v10.2.0 ([#1068](https://github.com/distr-sh/hello-distr/issues/1068)) ([4f2a298](https://github.com/distr-sh/hello-distr/commit/4f2a29830889684c4a2d3d4c081117a01a3c7c25))
+* **deps:** update dependency kubectl to v1.37.4 ([#1072](https://github.com/distr-sh/hello-distr/issues/1072)) ([cb7dd0c](https://github.com/distr-sh/hello-distr/commit/cb7dd0cf3d1617f7dbfe22f14ab279d044cbcf78))
+* **deps:** update dependency python to v3.15.3 ([#1071](https://github.com/distr-sh/hello-distr/issues/1071)) ([a50a575](https://github.com/distr-sh/hello-distr/commit/a50a5751f3bc2b65b3b8fcbad1d7c1a44a54c749))
+* **deps:** update googleapis/release-please-action digest to 21a2b05 ([#1070](https://github.com/distr-sh/hello-distr/issues/1070)) ([4125872](https://github.com/distr-sh/hello-distr/commit/4125872f8e6f11faf4a00d5b8bd5e6546fd6dc05))
+* **deps:** update node.js to v26.15.0 ([#1075](https://github.com/distr-sh/hello-distr/issues/1075)) ([2c4f97e](https://github.com/distr-sh/hello-distr/commit/2c4f97ee3d60b21c13bc549f0e7e8a3ec109a294))
+* **deps:** update pnpm to v12.28.0 ([#1074](https://github.com/distr-sh/hello-distr/issues/1074)) ([2deb8ce](https://github.com/distr-sh/hello-distr/commit/2deb8ceb8510a6393915f6e200ee588c7c657681))
+* **deps:** update python docker tag to v3.15.3 ([#1073](https://github.com/distr-sh/hello-distr/issues/1073)) ([3031205](https://github.com/distr-sh/hello-distr/commit/303120591c5d88fe09b17fd791582f095f05b91a))
+
 ## [1.0.6](https://github.com/distr-sh/hello-distr/compare/1.0.5...1.0.6) (2026-12-08)
 
 
