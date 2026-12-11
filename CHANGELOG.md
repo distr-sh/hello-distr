@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.9](https://github.com/distr-sh/hello-distr/compare/1.0.8...1.0.9) (2026-12-11)
+
+
+### Other
+
+* **deps:** update dependency ruff to v0.17.7 ([#1079](https://github.com/distr-sh/hello-distr/issues/1079)) ([3762d00](https://github.com/distr-sh/hello-distr/commit/3762d006197503e88d4a997bc35892a984225ef8))
+* **deps:** update dependency uv to v0.13.14 ([#1080](https://github.com/distr-sh/hello-distr/issues/1080)) ([cb78134](https://github.com/distr-sh/hello-distr/commit/cb781346161a8b2e7c6dbeab6f1d14d4dda785d7))
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.13.14 ([#1082](https://github.com/distr-sh/hello-distr/issues/1082)) ([925c441](https://github.com/distr-sh/hello-distr/commit/925c44176c39c28c509e9d995263be0c20a65e15))
+* **deps:** update pnpm to v12.29.0 ([#1083](https://github.com/distr-sh/hello-distr/issues/1083)) ([13d0a99](https://github.com/distr-sh/hello-distr/commit/13d0a99c1164e7958a222a0399217d80de6d4627))
+
 ## [1.0.8](https://github.com/distr-sh/hello-distr/compare/1.0.7...1.0.8) (2026-12-10)
 
 
