@@ -3,7 +3,7 @@
   "version": "1.0.8",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "next dev",
     "build": "node hack/update-frontend-version.js && next build",
