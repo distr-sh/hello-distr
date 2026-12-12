@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.10](https://github.com/distr-sh/hello-distr/compare/1.0.9...1.0.10) (2026-12-12)
+
+
+### Other
+
+* **deps:** update dependency uv to v0.13.15 ([#1086](https://github.com/distr-sh/hello-distr/issues/1086)) ([62c7a74](https://github.com/distr-sh/hello-distr/commit/62c7a74cebbb148a61f38c31ed7cf9a4db015b2f))
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.13.15 ([#1087](https://github.com/distr-sh/hello-distr/issues/1087)) ([cbb3160](https://github.com/distr-sh/hello-distr/commit/cbb3160e3c4c1b0d0fd9ac2ebe9838faabfb8b2a))
+
 ## [1.0.9](https://github.com/distr-sh/hello-distr/compare/1.0.8...1.0.9) (2026-12-11)
 
 
