@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.11](https://github.com/distr-sh/hello-distr/compare/1.0.10...1.0.11) (2026-12-12)
+
+
+### Other
+
+* **deps:** update dependency postcss to v8.5.35 ([#1084](https://github.com/distr-sh/hello-distr/issues/1084)) ([f216985](https://github.com/distr-sh/hello-distr/commit/f216985e34a928a550337a6af9bbee923cdd8a52))
+
 ## [1.0.10](https://github.com/distr-sh/hello-distr/compare/1.0.9...1.0.10) (2026-12-12)
 
 
