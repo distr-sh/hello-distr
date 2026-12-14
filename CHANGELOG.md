@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.13](https://github.com/distr-sh/hello-distr/compare/1.0.12...1.0.13) (2026-12-14)
+
+
+### Other
+
+* **deps:** update googleapis/release-please-action digest to 551209b ([#1094](https://github.com/distr-sh/hello-distr/issues/1094)) ([0714804](https://github.com/distr-sh/hello-distr/commit/07148044de31c22fe73dbae9263bd3bdb1d06f59))
+
 ## [1.0.12](https://github.com/distr-sh/hello-distr/compare/1.0.11...1.0.12) (2026-12-14)
 
 
