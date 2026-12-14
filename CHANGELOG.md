@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.12](https://github.com/distr-sh/hello-distr/compare/1.0.11...1.0.12) (2026-12-14)
+
+
+### Other
+
+* **deps:** lock file maintenance ([#1091](https://github.com/distr-sh/hello-distr/issues/1091)) ([fa59a71](https://github.com/distr-sh/hello-distr/commit/fa59a716b5a4253b7b0e481f415746453c2be95f))
+* **deps:** update dependency eslint to v10.17.0 ([#1085](https://github.com/distr-sh/hello-distr/issues/1085)) ([3bb51f4](https://github.com/distr-sh/hello-distr/commit/3bb51f4a4fa4b8af77a9537dbec4ae7259c69d41))
+* **deps:** update jdx/mise-action action to v5.6.1 ([#1092](https://github.com/distr-sh/hello-distr/issues/1092)) ([fe4b0e5](https://github.com/distr-sh/hello-distr/commit/fe4b0e5e8bb8fb4b619088389f2a1f818827ebb5))
+
 ## [1.0.11](https://github.com/distr-sh/hello-distr/compare/1.0.10...1.0.11) (2026-12-12)
 
 
