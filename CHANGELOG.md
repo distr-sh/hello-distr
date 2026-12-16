@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.14](https://github.com/distr-sh/hello-distr/compare/1.0.13...1.0.14) (2026-12-16)
+
+
+### Other
+
+* **deps:** update alpine docker tag to v3.25.1 ([#1100](https://github.com/distr-sh/hello-distr/issues/1100)) ([c0edd28](https://github.com/distr-sh/hello-distr/commit/c0edd28e4b6cd52c0c0413efacd32d941e1fa4ab))
+* **deps:** update dependency @types/react to v19.3.4 ([#1095](https://github.com/distr-sh/hello-distr/issues/1095)) ([1d9264c](https://github.com/distr-sh/hello-distr/commit/1d9264c80a003040974ba02cc2b4d1065bc77007))
+* **deps:** update dependency prettier to v3.10.3 ([#1093](https://github.com/distr-sh/hello-distr/issues/1093)) ([defbdda](https://github.com/distr-sh/hello-distr/commit/defbdda402db18cf5c17c009671c5317d6e02c82))
+* **deps:** update dependency uv to v0.13.16 ([#1101](https://github.com/distr-sh/hello-distr/issues/1101)) ([a8eb568](https://github.com/distr-sh/hello-distr/commit/a8eb568ec2f35f4ceb805d07a7560471d07d80af))
+
 ## [1.0.13](https://github.com/distr-sh/hello-distr/compare/1.0.12...1.0.13) (2026-12-14)
 
 
