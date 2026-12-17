@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.0.15](https://github.com/distr-sh/hello-distr/compare/1.0.14...1.0.15) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.2 ([#1098](https://github.com/distr-sh/hello-distr/issues/1098)) ([4892dfa](https://github.com/distr-sh/hello-distr/commit/4892dfaf96f22ec5f02a112ec71ad0ec4b0be69b))
+
+
+### Other
+
+* **deps:** update dependency eslint-config-next to v16.5.2 ([#1097](https://github.com/distr-sh/hello-distr/issues/1097)) ([f6631f8](https://github.com/distr-sh/hello-distr/commit/f6631f8ead4bded684be5977c7280a827cac447e))
+* **deps:** update dependency kubectl to v1.38.0 ([#1107](https://github.com/distr-sh/hello-distr/issues/1107)) ([8e1ca3a](https://github.com/distr-sh/hello-distr/commit/8e1ca3a99b3ca760f4b10a8db589961a8aa0a03d))
+* **deps:** update dependency uv to v0.13.17 ([#1105](https://github.com/distr-sh/hello-distr/issues/1105)) ([87937a3](https://github.com/distr-sh/hello-distr/commit/87937a3f34523d39d34ab62c5accc4a7133a719b))
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.13.16 ([#1102](https://github.com/distr-sh/hello-distr/issues/1102)) ([872372c](https://github.com/distr-sh/hello-distr/commit/872372c89e10fe3f1f84b22e192d256b423f2ee0))
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.13.17 ([#1106](https://github.com/distr-sh/hello-distr/issues/1106)) ([ba3083a](https://github.com/distr-sh/hello-distr/commit/ba3083af60c1aa4b9fa4dff15efb78a9de840941))
+* **deps:** update jdx/mise-action action to v5.6.2 ([#1103](https://github.com/distr-sh/hello-distr/issues/1103)) ([35b315b](https://github.com/distr-sh/hello-distr/commit/35b315b2027475368c0474746d974a1eb20d04b3))
+
 ## [1.0.14](https://github.com/distr-sh/hello-distr/compare/1.0.13...1.0.14) (2026-12-16)
 
 
