@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.16](https://github.com/distr-sh/hello-distr/compare/1.0.15...1.0.16) (2026-12-18)
+
+
+### Other
+
+* **deps:** update dependency osv-scanner to v2.8.0 ([#1111](https://github.com/distr-sh/hello-distr/issues/1111)) ([6cc4033](https://github.com/distr-sh/hello-distr/commit/6cc40337cd1ecb9aa68c1b20f9280c326f2236a0))
+* **deps:** update dependency ruff to v0.17.8 ([#1110](https://github.com/distr-sh/hello-distr/issues/1110)) ([60d3957](https://github.com/distr-sh/hello-distr/commit/60d39573e81b6e8702b4b8da3068c4964f21e7a4))
+* **deps:** update dependency uv to v0.14.0 ([#1113](https://github.com/distr-sh/hello-distr/issues/1113)) ([991cabf](https://github.com/distr-sh/hello-distr/commit/991cabfcec02a94818e944fcebaf94bb870ae4e1))
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.14.0 ([#1114](https://github.com/distr-sh/hello-distr/issues/1114)) ([0d452cc](https://github.com/distr-sh/hello-distr/commit/0d452cca11676b6f57b7900440836c24152816b8))
+* **deps:** update node.js to v26.15.1 ([#1077](https://github.com/distr-sh/hello-distr/issues/1077)) ([50e2793](https://github.com/distr-sh/hello-distr/commit/50e2793c3e987ddfbbc8a054e766a92842016355))
+
 ## [1.0.15](https://github.com/distr-sh/hello-distr/compare/1.0.14...1.0.15) (2026-12-17)
 
 
