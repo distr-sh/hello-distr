@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.17](https://github.com/distr-sh/hello-distr/compare/1.0.16...1.0.17) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.3 ([#1109](https://github.com/distr-sh/hello-distr/issues/1109)) ([dc377de](https://github.com/distr-sh/hello-distr/commit/dc377dea4698c15d484fcad78164c654c85b4747))
+
+
+### Other
+
+* **deps:** update dependency eslint-config-next to v16.5.3 ([#1108](https://github.com/distr-sh/hello-distr/issues/1108)) ([7f57b1d](https://github.com/distr-sh/hello-distr/commit/7f57b1d15245afaf5b22343084848f80af989c78))
+* **deps:** update googleapis/release-please-action digest to 27f1e90 ([#1116](https://github.com/distr-sh/hello-distr/issues/1116)) ([2a2d253](https://github.com/distr-sh/hello-distr/commit/2a2d253e573d852eb9a697d1c0ca2a764bf32d0d))
+* **deps:** update pnpm to v12.30.1 ([#1117](https://github.com/distr-sh/hello-distr/issues/1117)) ([acbc3a0](https://github.com/distr-sh/hello-distr/commit/acbc3a00d513bef5d17dcc0ef4ccd782f3490e78))
+
 ## [1.0.16](https://github.com/distr-sh/hello-distr/compare/1.0.15...1.0.16) (2026-12-18)
 
 
