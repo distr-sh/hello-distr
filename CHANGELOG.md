@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.18](https://github.com/distr-sh/hello-distr/compare/1.0.17...1.0.18) (2026-12-21)
+
+
+### Other
+
+* **deps:** lock file maintenance ([#1118](https://github.com/distr-sh/hello-distr/issues/1118)) ([909d7e4](https://github.com/distr-sh/hello-distr/commit/909d7e408b2aca324247700708c7a75c754c636f))
+
 ## [1.0.17](https://github.com/distr-sh/hello-distr/compare/1.0.16...1.0.17) (2026-12-18)
 
 
