@@ -63,7 +63,8 @@ for service in "${SERVICES[@]}"; do
   docker build --quiet --tag "hello-distr/${service}:smoke-test" "$service"
 done
 
-if ! kind get clusters | grep -qx "$CLUSTER"; then
+clusters="$(kind get clusters)"
+if ! grep -qx "$CLUSTER" <<<"$clusters"; then
   kind create cluster --name "$CLUSTER" --wait 2m
 else
   kind export kubeconfig --name "$CLUSTER"
