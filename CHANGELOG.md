@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.19](https://github.com/distr-sh/hello-distr/compare/1.0.18...1.0.19) (2026-12-22)
+
+
+### Other
+
+* **deps:** update dependency osv-scanner to v2.8.1 ([#1121](https://github.com/distr-sh/hello-distr/issues/1121)) ([0a31da5](https://github.com/distr-sh/hello-distr/commit/0a31da5f42a9a3dbd37f0181316199a6326f3b15))
+* **deps:** update dependency shellcheck to v0.12.0 ([#1047](https://github.com/distr-sh/hello-distr/issues/1047)) ([f90846a](https://github.com/distr-sh/hello-distr/commit/f90846a8366cf237988af605ea020be094fa5adf))
+
+
+### Docs
+
+* rename distr agent to distr controller ([fe0ad36](https://github.com/distr-sh/hello-distr/commit/fe0ad36abf769928c10b34e7ae6395311e4b1a3b))
+
 ## [1.0.18](https://github.com/distr-sh/hello-distr/compare/1.0.17...1.0.18) (2026-12-21)
 
 
