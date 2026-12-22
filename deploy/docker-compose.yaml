@@ -1,4 +1,4 @@
-# note: the compose project name will be overridden by the distr agent, to create a unique name
+# note: the compose project name will be overridden by the distr controller, to create a unique name
 name: hello-distr
 
 # note: only share non-sensitive data to avoid accidental exposure of sensitive values (like passwords) to other containers
