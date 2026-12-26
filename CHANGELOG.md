@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.21](https://github.com/distr-sh/hello-distr/compare/1.0.20...1.0.21) (2026-12-26)
+
+
+### Other
+
+* **deps:** update dependency python-dotenv to v1.2.5 ([#1126](https://github.com/distr-sh/hello-distr/issues/1126)) ([7687c0e](https://github.com/distr-sh/hello-distr/commit/7687c0e56f14a7a36e81d4bf9ee1056a61b5f898))
+* **deps:** update pnpm to v12.31.0 ([#1127](https://github.com/distr-sh/hello-distr/issues/1127)) ([58335fb](https://github.com/distr-sh/hello-distr/commit/58335fbea41a0f848e7f546a85895b9aebe9b711))
+
 ## [1.0.20](https://github.com/distr-sh/hello-distr/compare/1.0.19...1.0.20) (2026-12-24)
 
 
