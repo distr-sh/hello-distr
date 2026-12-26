@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.22](https://github.com/distr-sh/hello-distr/compare/1.0.21...1.0.22) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tailwind-variants to v4.2.0 ([#1123](https://github.com/distr-sh/hello-distr/issues/1123)) ([fcdd724](https://github.com/distr-sh/hello-distr/commit/fcdd724115997091b5c111269bfb3b89f3dc9a04))
+
 ## [1.0.21](https://github.com/distr-sh/hello-distr/compare/1.0.20...1.0.21) (2026-12-26)
 
 
