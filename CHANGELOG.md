@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.23](https://github.com/distr-sh/hello-distr/compare/1.0.22...1.0.23) (2026-12-29)
+
+
+### Other
+
+* **deps:** lock file maintenance ([#1131](https://github.com/distr-sh/hello-distr/issues/1131)) ([b29dffa](https://github.com/distr-sh/hello-distr/commit/b29dffa328e836d27cc25c797b8e1afc4b5d8c1e))
+* **deps:** update jdx/mise-action action to v5.8.0 ([#1133](https://github.com/distr-sh/hello-distr/issues/1133)) ([837d297](https://github.com/distr-sh/hello-distr/commit/837d29705db582e59f965696142bcef7c2e4a820))
+
 ## [1.0.22](https://github.com/distr-sh/hello-distr/compare/1.0.21...1.0.22) (2026-12-26)
 
 
