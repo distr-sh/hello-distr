@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.24](https://github.com/distr-sh/hello-distr/compare/1.0.23...1.0.24) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tailwind-variants to v4.2.2 ([#1132](https://github.com/distr-sh/hello-distr/issues/1132)) ([051ab13](https://github.com/distr-sh/hello-distr/commit/051ab13eb070c930d9812e06cca16e7f8f343b41))
+
+
+### Other
+
+* **deps:** update jdx/mise-action action to v5.9.0 ([#1136](https://github.com/distr-sh/hello-distr/issues/1136)) ([1be16e7](https://github.com/distr-sh/hello-distr/commit/1be16e7e1bf912d2b5c3dd73f48615a8b30e1e0c))
+
 ## [1.0.23](https://github.com/distr-sh/hello-distr/compare/1.0.22...1.0.23) (2026-12-29)
 
 
