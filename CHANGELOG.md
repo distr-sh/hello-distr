@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.25](https://github.com/distr-sh/hello-distr/compare/1.0.24...1.0.25) (2027-01-02)
+
+
+### Other
+
+* **deps:** update dependency eslint-config-prettier to v10.3.0 ([#1135](https://github.com/distr-sh/hello-distr/issues/1135)) ([547ed63](https://github.com/distr-sh/hello-distr/commit/547ed63c693cc1f135721fcd333b11a25ec427f8))
+* **deps:** update jdx/mise-action action to v5.9.1 ([#1139](https://github.com/distr-sh/hello-distr/issues/1139)) ([6fa33ce](https://github.com/distr-sh/hello-distr/commit/6fa33ced535c9364430b6e800460eff7e1e3e2c9))
+
 ## [1.0.24](https://github.com/distr-sh/hello-distr/compare/1.0.23...1.0.24) (2026-12-31)
 
 
